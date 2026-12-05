@@ -1,0 +1,41 @@
+{
+    "name": "Swinger (ROS 2 Jazzy)",
+    "build": {
+        "dockerfile": "Dockerfile",
+        "context": ".."
+    },
+    "initializeCommand": "xhost +SI:localuser:root",
+    "workspaceMount": "source=${localWorkspaceFolder},target=/ros2_ws,type=bind",
+    "workspaceFolder": "/ros2_ws",
+    "remoteUser": "root",
+    "mounts": [
+        "source=swinger-codex,target=/root/.codex,type=volume"
+    ],
+    "runArgs": [
+        "--rm",
+        "--hostname=swinger",
+        "--network=host",
+        "--volume=/tmp/.X11-unix:/tmp/.X11-unix:ro"
+    ],
+    "containerEnv": {
+        "DISPLAY": "${localEnv:DISPLAY}",
+        "QT_X11_NO_MITSHM": "1",
+        "LIBGL_ALWAYS_SOFTWARE": "1"
+    },
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-python.python",
+                "ms-python.vscode-pylance",
+                "ms-vscode.cpptools",
+                "ms-vscode.cmake-tools",
+                "twxs.cmake",
+                "openai.chatgpt"
+            ],
+            "settings": {
+                "python.defaultInterpreterPath": "/usr/bin/python3"
+            }
+        }
+    },
+    "shutdownAction": "stopContainer"
+}
