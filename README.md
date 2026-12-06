@@ -15,10 +15,7 @@ The mechanical design is based on the original [SO-101 STEP files](https://githu
 
 ## To Be Done
 
-- Generate and validate the self-collision matrix.
 - Implement and validate forward and inverse kinematics.
-- Configure motion and trajectory planning.
-- Integrate ros2_control with mock hardware.
 - Implement the servo hardware interface.
 - Calibrate the physical robot.
 - Validate real-world robot control.

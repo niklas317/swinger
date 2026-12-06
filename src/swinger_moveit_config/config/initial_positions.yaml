@@ -1,0 +1,8 @@
+# Default initial positions for swinger's ros2_control fake system
+
+initial_positions:
+  elbow_flex: 1.4972
+  shoulder_lift: -0.7703
+  shoulder_pan: 0
+  wrist_flex: -0.7125
+  wrist_roll: -0.3275

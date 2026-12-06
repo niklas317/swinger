@@ -140,9 +140,9 @@
       <material name="wrist_link_material" />
     </visual>
     <collision>
-      <origin xyz="-0.026392 -0.00341 -0.007635" rpy="0 0 0" />
+      <origin xyz="-0.031392 -0.00341 -0.007635" rpy="0 0 0" />
       <geometry>
-        <box size="0.078307 0.036291 0.064115" />
+        <box size="0.068307 0.036291 0.064115" />
       </geometry>
     </collision>
   </link>
@@ -169,7 +169,8 @@
     <limit effort="10" velocity="1" lower="-1.92" upper="1.92" />
   </joint>
   <joint name="tcp_link_joint" type="fixed">
-    <origin xyz="-0.003562 0.003943 0.207927" rpy="0 0 0" />
+    <origin
+      xyz="-0.003562 0.003943 0.207927" rpy="-0.018958332543 -0.017129336799 0" />
     <parent link="flagpole_link" />
     <child link="tcp_link" />
   </joint>
