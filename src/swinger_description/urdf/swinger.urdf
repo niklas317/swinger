@@ -184,7 +184,7 @@
     <origin xyz="-0.061182 -0.001616 -0.003944" rpy="-3.141593 1.570796 0" />
     <parent link="wrist_link" />
     <child link="flagpole_link" />
-    <axis xyz="0 0 1" />
+    <axis xyz="-0.017125421090 0.018957196901 0.999673619057" />
     <limit effort="10" velocity="1" lower="-3.0870" upper="3.0793" />
   </joint>
 </robot>
