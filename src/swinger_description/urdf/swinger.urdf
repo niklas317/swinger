@@ -152,14 +152,14 @@
     <parent link="upper-arm_link" />
     <child link="lower-arm_link" />
     <axis xyz="0 0 1" />
-    <limit effort="10" velocity="1" lower="-3.14" upper="3.14" />
+    <limit effort="10" velocity="1" lower="0" upper="3.3456" />
   </joint>
   <joint name="shoulder_lift" type="revolute">
     <origin xyz="-0.000661 -0.031444 0.07037" rpy="-1.570796 -8.940697e-08 1.570796" />
     <parent link="shoulder_link" />
     <child link="upper-arm_link" />
     <axis xyz="0 0 1" />
-    <limit effort="10" velocity="1" lower="-3.14" upper="3.14" />
+    <limit effort="10" velocity="1" lower="-3.2628" upper="0.1549" />
   </joint>
   <joint name="shoulder_pan" type="revolute">
     <origin xyz="-9.943247e-05 -0.007572 0.04847" rpy="0 0 0" />
@@ -178,13 +178,13 @@
     <parent link="lower-arm_link" />
     <child link="wrist_link" />
     <axis xyz="0 0 1" />
-    <limit effort="10" velocity="1" lower="-3.141593" upper="3.141593" />
+    <limit effort="10" velocity="1" lower="-2.8716" upper="-0.1" />
   </joint>
   <joint name="wrist_roll" type="revolute">
     <origin xyz="-0.061182 -0.001616 -0.003944" rpy="-3.141593 1.570796 0" />
     <parent link="wrist_link" />
     <child link="flagpole_link" />
     <axis xyz="0 0 1" />
-    <limit effort="10" velocity="1" lower="-3.141593" upper="3.141593" />
+    <limit effort="10" velocity="1" lower="-3.0870" upper="3.0793" />
   </joint>
 </robot>
