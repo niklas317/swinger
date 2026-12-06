@@ -15,9 +15,6 @@ The mechanical design is based on the original [SO-101 STEP files](https://githu
 
 ## To Be Done
 
-- Define mechanical joint limits and velocity limits.
-- Convert URDF to Xacro.
-- Configure MoveIt 2.
 - Generate and validate the self-collision matrix.
 - Implement and validate forward and inverse kinematics.
 - Configure motion and trajectory planning.
