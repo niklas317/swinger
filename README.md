@@ -15,9 +15,23 @@ The mechanical design is based on the original [SO-101 STEP files](https://githu
 
 ## To Be Done
 
-- Implement and validate forward and inverse kinematics.
 - Implement the servo hardware interface.
 - Calibrate the physical robot.
 - Validate real-world robot control.
 - Implement TCP-based motion control.
 - Develop automated flag-waving trajectories.
+
+## Kinematics
+
+`swinger_kinematics` provides a C++ library and a MoveIt plugin for the flagpole tip.
+Use `find_package(swinger_kinematics REQUIRED)` and link to
+`swinger_kinematics::swinger_kinematics`. Construct `swinger_kinematics::Kinematics`
+from the expanded Swinger URDF. Joint angles are in radians, in the order returned
+by `jointNames()`. FK returns poses relative to `base_link`, with `tcp_link` as
+the default. IK takes a full TCP pose and a seed. It returns a joint configuration
+when the position and rotation errors meet the configured tolerances. An exhausted
+search does not establish that the target is unreachable.
+
+The MoveIt demo uses this solver for `full_arm`. Launch it with
+`ros2 launch swinger_moveit_config demo.launch.py` and select `full_arm` for TCP
+planning on mock hardware. Add `use_rviz:=false` for a headless run.

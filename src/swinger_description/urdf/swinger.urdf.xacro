@@ -170,6 +170,7 @@
     <limit effort="10" velocity="1" lower="-1.92" upper="1.92" />
   </joint>
   <joint name="tcp_link_joint" type="fixed">
+    <origin
       xyz="-0.003562 0.003943 0.207927" rpy="-0.018958332543 -0.017129336799 0" />
     <parent link="flagpole_link" />
     <child link="tcp_link" />

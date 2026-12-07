@@ -1,0 +1,6 @@
+<library path="swinger_moveit_kinematics">
+  <class name="swinger_kinematics/MoveItPlugin"
+    type="swinger_kinematics::MoveItPlugin" base_class_type="kinematics::KinematicsBase">
+    <description>Full-pose inverse kinematics for Swinger's flagpole TCP.</description>
+  </class>
+</library>
