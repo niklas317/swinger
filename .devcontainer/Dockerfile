@@ -21,6 +21,7 @@ RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-ins
     ros-jazzy-ros2-control \
     ros-jazzy-ros2-controllers \
     ros-jazzy-tf2-tools \
+    v4l-utils \
     && rm -rf /var/lib/apt/lists/*
 
 COPY src/ src/
@@ -32,10 +33,18 @@ RUN apt-get update \
     && python3 -m pip install --no-cache-dir --break-system-packages -r /tmp/requirements.txt \
     && rm -rf /var/lib/apt/lists/*
 
-RUN printf '\nsource /opt/ros/%s/setup.bash\n' "${ROS_DISTRO}" >> /root/.bashrc \
+ARG USER_UID=1000
+ARG USER_GID=1000
+RUN if existing_user="$(id -un "${USER_UID}" 2>/dev/null)"; then userdel "${existing_user}"; fi \
+    && if ! getent group "${USER_GID}" >/dev/null; then groupadd --gid "${USER_GID}" dev; fi \
+    && useradd --uid "${USER_UID}" --gid "${USER_GID}" --groups video --create-home --shell /bin/bash dev \
+    && chown dev /ros2_ws \
+    && install -d -o dev -g "${USER_GID}" /home/dev/.codex
+
+USER dev
+RUN printf '\nsource /opt/ros/%s/setup.bash\n' "${ROS_DISTRO}" >> /home/dev/.bashrc \
     && printf '%s\n' \
         "alias src='source install/setup.bash'" \
-        "alias remove='rm -rf build install log'" >> /root/.bashrc
+        "alias remove='rm -rf build install log'" >> /home/dev/.bashrc
 
-USER root
 CMD ["bash"]

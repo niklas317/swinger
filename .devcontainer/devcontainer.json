@@ -4,21 +4,27 @@
         "dockerfile": "Dockerfile",
         "context": ".."
     },
-    "initializeCommand": "xhost +SI:localuser:root",
+    "initializeCommand": "xhost +SI:localuser:$(id -un)",
     "workspaceMount": "source=${localWorkspaceFolder},target=/ros2_ws,type=bind",
     "workspaceFolder": "/ros2_ws",
-    "remoteUser": "root",
+    "remoteUser": "dev",
+    "privileged": true,
     "mounts": [
-        "source=swinger-codex,target=/root/.codex,type=volume"
+        "source=swinger-codex,target=/home/dev/.codex,type=volume"
     ],
     "runArgs": [
         "--rm",
         "--hostname=swinger",
         "--network=host",
+        "--pid=host",
+        "--ipc=host",
+        "--device=/dev/video0:/dev/video0",
         "--volume=/tmp/.X11-unix:/tmp/.X11-unix:ro"
     ],
     "containerEnv": {
         "DISPLAY": "${localEnv:DISPLAY}",
+        "ROS_AUTOMATIC_DISCOVERY_RANGE": "LOCALHOST",
+        "ROS_DOMAIN_ID": "42",
         "QT_X11_NO_MITSHM": "1",
         "LIBGL_ALWAYS_SOFTWARE": "1"
     },
